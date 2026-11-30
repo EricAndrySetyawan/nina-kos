@@ -12,10 +12,15 @@ Database SQLite (ninakos.db) dan data contoh dibuat otomatis. Perlu internet unt
 ## Akun uji coba (data contoh disamarkan)
 - Pemilik: `pemilik` / `kos12345`
 - Penghuni: `penghuni-kamar1` / `kos12345`
+- Halaman masuk: `/login/admin` untuk pemilik dan `/login/penghuni` untuk penghuni. `/login` menampilkan pilihan jenis akun.
 
 ## Fitur
-Pemilik: dasbor, kamar, penghuni (akun penghuni otomatis + kirim WhatsApp), pembayaran, pengeluaran, keluhan, laporan bulanan (Unduh PDF), upload KTP/bukti.
-Penghuni: tagihan, riwayat pembayaran, kirim keluhan (hanya data milik sendiri).
+Pemilik: dasbor, tambah/edit/hapus kamar, kelola penghuni (edit, perpanjang sewa, pindah kamar, checkout, reset password), verifikasi bukti transfer, koreksi pembayaran/pengeluaran, pengingat jatuh tempo via WhatsApp, keluhan, laporan bulanan PDF/Excel, upload KTP/bukti.
+Penghuni: tagihan, riwayat pembayaran, unggah bukti transfer untuk diverifikasi pemilik, kirim keluhan (hanya data milik sendiri).
+
+Pengajuan pembayaran penghuni tidak langsung melunasi tagihan; pemilik harus memeriksa bukti dan menyetujuinya pada menu Pembayaran. Pengingat jatuh tempo dikirim manual lewat tautan WhatsApp dari menu Pengingat, tanpa layanan email.
+
+Saat aplikasi dijalankan pada database lama, tabel pengajuan pembayaran baru dibuat otomatis; data kos yang sudah ada tetap dipertahankan.
 
 ## Online (opsional): Vercel + Neon
 1. Buat proyek Neon, salin connection string (pooled).
