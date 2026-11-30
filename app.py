@@ -457,7 +457,7 @@ def beranda():
         tagih=tagih,
         wa=wa,
         maks=max([v for _, v in grafik] + [1]),
-        kosong=q("SELECT * FROM kamar WHERE status='kosong'"),
+        kosong=q("SELECT * FROM kamar WHERE status='kosong' ORDER BY LENGTH(nomor_kamar), nomor_kamar"),
         terisi=q1("SELECT COUNT(*) c FROM kamar WHERE status='terisi'")["c"],
         total_kamar=q1("SELECT COUNT(*) c FROM kamar")["c"],
         renov=q1("SELECT COUNT(*) c FROM kamar WHERE status='renovasi'")["c"],
@@ -475,7 +475,7 @@ def kamar():
         "kamar.html",
         rows=q(
             """SELECT k.*, (SELECT p.nama FROM sewa s JOIN penghuni p USING(id_penghuni)
-                           WHERE s.id_kamar=k.id_kamar AND s.status='aktif') AS penghuni FROM kamar k"""
+                           WHERE s.id_kamar=k.id_kamar AND s.status='aktif') AS penghuni FROM kamar k ORDER BY LENGTH(k.nomor_kamar), k.nomor_kamar"""
         ),
     )
 
@@ -679,14 +679,14 @@ def edit_penghuni(id_penghuni):
         flash("Data penghuni dan masa sewa diperbarui.")
         return redirect("/penghuni")
     return render_template(
-        "penghuni_edit.html", p=p, kosong=q("SELECT * FROM kamar WHERE status='kosong'")
+        "penghuni_edit.html", p=p, kosong=q("SELECT * FROM kamar WHERE status='kosong' ORDER BY LENGTH(nomor_kamar), nomor_kamar")
     )
 
 
 @app.route("/penghuni/tambah", methods=["GET", "POST"])
 @wajib("pemilik")
 def tambah():
-    kosong = q("SELECT * FROM kamar WHERE status='kosong'")
+    kosong = q("SELECT * FROM kamar WHERE status='kosong' ORDER BY LENGTH(nomor_kamar), nomor_kamar")
     if request.method == "POST":
         f = request.form
         try:
